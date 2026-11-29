@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중소기업 정책자금 적합 기관 자가진단 — 중진공 vs 신보 vs 기보</title>
+<style>
+    :root {
+        --primary: #1e40af;
+        --primary-light: #dbeafe;
+        --text: #1f2937;
+        --bg: #f3f4f6;
+        --white: #ffffff;
+        --border: #e5e7eb;
+        --success: #059669;
+        --success-bg: #ecfdf5;
+        --warning: #d97706;
+        --warning-bg: #fffbeb;
+        --danger: #dc2626;
+        --danger-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: var(--white); padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+    header { text-align: center; margin-bottom: 30px; }
+    header h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; }
+    header .subtitle { font-size: 1rem; font-weight: bold; color: #4b5563; margin-bottom: 5px; }
+    header .desc { font-size: 0.9rem; color: #6b7280; }
+
+    .box { background: var(--primary-light); border-left: 4px solid var(--primary); padding: 15px; border-radius: 4px; margin-bottom: 25px; font-size: 0.9rem; }
+    .box h3 { font-size: 1rem; color: var(--primary); margin-bottom: 8px; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 25px; }
+    .step-card { background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 6px; font-size: 0.85rem; }
+    .step-card strong { display: block; color: var(--primary); margin-bottom: 4px; }
+    .step-note { font-size: 0.8rem; color: #6b7280; margin-top: 15px; margin-bottom: 25px; }
+
+    h2.section-title { font-size: 1.2rem; border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin: 30px 0 15px 0; color: var(--primary); }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 0.85rem; }
+    table, th, td { border: 1px solid var(--border); }
+    th, td { padding: 10px; text-align: left; }
+    th { background: #f8fafc; color: var(--primary); }
+
+    .question-group { background: #f8fafc; border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+    .question-group p.q-title { font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
+    .question-group p.q-hint { font-size: 0.8rem; color: #6b7280; margin-bottom: 10px; }
+    .options { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.9rem; }
+    .options label { cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+    .btn-container { text-align: center; margin-top: 30px; }
+    button.submit-btn { background: var(--primary); color: var(--white); border: none; padding: 12px 30px; font-size: 1rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    button.submit-btn:hover { background: #1d4ed8; }
+
+    #result-section { margin-top: 40px; display: none; border-top: 3px solid var(--primary); padding-top: 30px; }
+    .banner { padding: 20px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+    .banner.success { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+    .banner.warning { background: var(--warning-bg); color: var(--warning); border: 1px solid #fde68a; }
+    .banner.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .banner h2 { font-size: 1.4rem; margin-bottom: 10px; }
+    .banner p { font-size: 0.95rem; color: var(--text); }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
+    .badge.success { background: var(--success); color: white; }
+    .badge.warning { background: var(--warning); color: white; }
+    .badge.danger { background: var(--danger); color: white; }
+
+    .notice-box { background: #fffbeb; border: 1px solid #fcd34d; padding: 15px; border-radius: 6px; margin-bottom: 15px; font-size: 0.85rem; }
+    .notice-box strong { color: #b45309; }
+
+    .disclaimer { font-size: 0.75rem; color: #6b7280; text-align: center; margin-top: 30px; padding: 10px; background: #f9fafb; border-radius: 4px; }
+
+    .blog-footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .blog-btn { display: inline-block; background: var(--success); color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.9rem; margin-bottom: 10px; }
+    .blog-btn:hover { background: #047857; }
+    .blog-link { display: block; font-size: 0.855rem; color: var(--primary); text-decoration: none; }
+    .blog-link:hover { text-decoration: underline; }
+
+    @media(max-width: 600px) {
+        .container { padding: 15px; }
+        .options { flex-direction: column; gap: 8px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>중소기업 정책자금 적합 기관 자가진단</h1>
+        <div class="subtitle">경영지도사 안경린의 중소기업 스케일업 — 중진공 융자 vs 신보·기보 보증</div>
+        <div class="desc">기업 규모, 결격 사유, 자금 용도, 기술·재무 강점을 점검해 우리 회사에 맞는 첫 번째 신청 창구를 확인하세요.</div>
+    </header>
+
+    <div class="box">
+        <h3>적용 기준 안내</h3>
+        본 자가진단은 「2026년도 중소기업 정책자금 융자계획」(중소벤처기업부·중소벤처기업진흥공단, 총 4조 4,313억 원 규모) 및 신용보증기금·기술보증기금 일반 보증 기준을 바탕으로 작성되었습니다. 확인일: 2026-11-30. 실제 신청 한도와 금리는 기업별 신용등급·재무제표·예산 소진 여부에 따라 달라집니다.
+    </div>
+
+    <div class="steps">
+        <div class="step-card">
+            <strong>1단계 규모·결격 확인</strong>
+            중소기업 여부 및 세금·연체 점검
+        </div>
+        <div class="step-card">
+            <strong>2단계 자금 용도 구분</strong>
+            시설자금(설비·공장) vs 운전자금
+        </div>
+        <div class="step-card">
+            <strong>3단계 강점·인증 점검</strong>
+            재무·매출 안정성 vs 특허·기술인증
+        </div>
+        <div class="step-card">
+            <strong>4단계 우선 창구 선택</strong>
+            중진공 · 신보 · 기보 순차 접근
+        </div>
+    </div>
+
+    <h2 class="section-title">기관별 핵심 비교 요약</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>구분</th>
+                <th>중진공 (융자)</th>
+                <th>신보 (신용보증)</th>
+                <th>기보 (기술보증)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>지원 방식</strong></td>
+                <td>직접·대리 융자 (정책금리)</td>
+                <td>보증서 발급 → 은행 대출</td>
+                <td>보증서 발급 → 은행 대출</td>
+            </tr>
+            <tr>
+                <td><strong>핵심 심사</strong></td>
+                <td>정책 목적, 시설·수출·고용</td>
+                <td>매출 실적, 재무안정성</td>
+                <td>특허, R&D, 연구소, 기술성</td>
+            </tr>
+            <tr>
+                <td><strong>주요 장점</strong></td>
+                <td>저금리, 거치기간 확보 유리</td>
+                <td>상시 신청, 운전자금 유연</td>
+                <td>재무 약해도 기술가치 평가</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2 class="section-title">자가진단 문항 (6개 항목)</h2>
+    <form id="diagnosisForm">
+        <div class="question-group">
+            <p class="q-title">질문 1: 《중소기업기본법》상 중소기업에 해당합니까?</p>
+            <p class="q-hint">힌트: 소상공인(상시근로자 수 5인 또는 10인 미만 등)에 해당하면 소상공인시장진흥공단(소진공) 자금이 우선 대상입니다.</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="yes" required> 예 (중소기업)</label>
+                <label><input type="radio" name="q1" value="no"> 아니오 (소상공인 등)</label>
+                <label><input type="radio" name="q1" value="unknown"> 잘 모르겠음</label>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <p class="q-title">질문 2: 국세·지방세 체납 및 금융기관 연체·휴폐업 이력이 없습니까?</p>
+            <p class="q-hint">힌트: 세금 체납이나 신용관리정보 등재 시 모든 정책자금·보증 심사가 제한됩니다.</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="yes" required> 예 (결격 없음)</label>
+                <label><input type="radio" name="q2" value="no"> 아니오 (체납·연체 있음)</label>
+                <label><input type="radio" name="q2" value="unknown"> 잘 모르겠음</label>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <p class="q-title">질문 3: 최근 5년간 정부·지자체 정책자금 누적 지원 실적이 200억 원 미만입니까?</p>
+            <p class="q-hint">힌트: 중진공 기준 최근 5년 누적 수혜액 200억 원 초과 기업은 원칙적으로 제한됩니다.</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="yes" required> 예 (200억 미만)</label>
+                <label><input type="radio" name="q3" value="no"> 아니오 (200억 초과)</label>
+                <label><input type="radio" name="q3" value="unknown"> 잘 모르겠음</label>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <p class="q-title">질문 4: 이번에 필요한 자금의 주된 용도는 무엇입니까?</p>
+            <p class="q-hint">힌트: 공장·기계·설비 매입은 시설자금, 원부자재·인건비·임차료는 운전자금에 해당합니다.</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="facility" required> 시설자금 (설비·공장)</label>
+                <label><input type="radio" name="q4" value="working"> 운전자금 (원자재·인건비)</label>
+                <label><input type="radio" name="q4" value="both"> 시설 + 운전자금 모두</label>
+                <label><input type="radio" name="q4" value="unknown"> 잘 모르겠음</label>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <p class="q-title">질문 5: 특허, 기업부설연구소·전담부서, 벤처·이노비즈 등 기술자산을 보유하고 있습니까?</p>
+            <p class="q-hint">힌트: 기술기반 인증이나 지식재산권이 있으면 기술보증기금(기보) 평가에서 유리합니다.</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="yes" required> 예</label>
+                <label><input type="radio" name="q5" value="no"> 아니오</label>
+                <label><input type="radio" name="q5" value="unknown"> 잘 모르겠음</label>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <p class="q-title">질문 6: 직전년도 매출 및 영업이익 등 재무 실적이 안정적인 편입니까?</p>
+            <p class="q-hint">힌트: 매출이 안정적이면 신용보증기금(신보) 한도 산정이 수월하며, 초기·적자 기업은 기술평가나 창업자금이 유리합니다.</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="yes" required> 예</label>
+                <label><input type="radio" name="q6" value="no"> 아니오 (초기·적자 등)</label>
+                <label><input type="radio" name="q6" value="unknown"> 잘 모르겠음</label>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" class="submit-btn" onclick="calculateResult()">적합 기관 진단하기</button>
+        </div>
+    </form>
+
+    <div id="result-section">
+        <div id="result-banner" class="banner">
+            <h2 id="result-title"></h2>
+            <p id="result-desc"></p>
+        </div>
+
+        <div id="extra-notices"></div>
+
+        <h2 class="section-title">항목별 점검 결과</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>점검 항목</th>
+                    <th>내 답변</th>
+                    <th>상태</th>
+                    <th>실무 코멘트</th>
+                </tr>
+            </thead>
+            <tbody id="result-table-body">
+            </tbody>
+        </table>
+
+        <h2 class="section-title">공식 안내 및 문의처</h2>
+        <table>
+            <tbody>
+                <tr>
+                    <th>근거 공고</th>
+                    <td>중소벤처기업부·중소벤처기업진흥공단 「2026년도 중소기업 정책자금 융자계획」</td>
+                </tr>
+                <tr>
+                    <th>중진공 누리집</th>
+                    <td><a href="https://www.kosmes.or.kr" target="_blank" rel="noopener">www.kosmes.or.kr</a> (정책자금 전담콜센터 1811-3655)</td>
+                </tr>
+                <tr>
+                    <th>통합 문의</th>
+                    <td>중소기업 통합콜센터 국번 없이 1357</td>
+                </tr>
+                <tr>
+                    <th>확인일</th>
+                    <td>2026-11-30</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="disclaimer">
+        ※ 본 자가진단 결과는 공공기관의 공식 심사 결과를 대신하지 않으며, 사전 준비 방향을 잡기 위한 실무 참고용입니다.
+    </div>
+
+    <div class="blog-footer">
+        <a href="https://blog.naver.com/lge130287" class="blog-btn" target="_blank" rel="noopener">경영지도사 안경린 블로그 바로가기</a>
+    </div>
+</div>
+
+<script>
+function calculateResult() {
+    const form = document.getElementById('diagnosisForm');
+    if (!form.reportValidity()) return;
+
+    const q1 = form.q1.value;
+    const q2 = form.q2.value;
+    const q3 = form.q3.value;
+    const q4 = form.q4.value;
+    const q5 = form.q5.value;
+    const q6 = form.q6.value;
+
+    const banner = document.getElementById('result-banner');
+    const titleEl = document.getElementById('result-title');
+    const descEl = document.getElementById('result-desc');
+    const noticesEl = document.getElementById('extra-notices');
+    const tbody = document.getElementById('result-table-body');
+
+    noticesEl.innerHTML = '';
+    tbody.innerHTML = '';
+
+    let statusClass = 'success';
+    let title = '';
+    let desc = '';
+
+    if (q2 === 'no' || q3 === 'no') {
+        statusClass = 'danger';
+        title = '공통 제한 요건 해당 — 신청 전 결격 해소 필요';
+        desc = '세금 체납·연체 이력 또는 5년 누적 지원 한도(200억 원) 초과 시 심사가 진행되지 않습니다. 분납 승인 또는 한도 확인을 먼저 진행하세요.';
+    } else if (q1 === 'no') {
+        statusClass = 'warning';
+        title = '소상공인시장진흥공단(소진공) 우선 확인 권장';
+        desc = '소상공인에 해당하는 경우 원칙적으로 소진공 정책자금 대상입니다. 공고별 예외 트랙 여부를 확인한 뒤 신청 창구를 정하세요.';
+    } else {
+        if (q4 === 'facility' || q4 === 'both') {
+            title = '1순위 추천: 중소벤처기업진흥공단(중진공) 융자';
+            if (q5 === 'yes') {
+                desc = '시설투자 자금은 금리·상환 조건이 유리한 중진공을 1순위로 검토하시고, 추가 운전자금 및 기술가치 평가는 기보(기술보증)로 보완하는 전략이 유리합니다.';
+            } else {
+                desc = '시설투자 자금은 금리·거치기간이 유리한 중진공을 1순위로 검토하시고, 초기 운전자금은 거래 은행 및 신보(신용보증)로 보완하는 구조를 권장합니다.';
+            }
+        } else if (q4 === 'working') {
+            if (q5 === 'yes') {
+                title = '1순위 추천: 기술보증기금(기보) 기술보증';
+                desc = '특허·연구소·기술인증 등 기술자산을 보유하고 있으므로 기보 기술보증을 통해 운전자금 한도를 우선 확보하고, 필요 시 중진공 운전자금을 병행하세요.';
+            } else if (q6 === 'yes') {
+                title = '1순위 추천: 신용보증기금(신보) 신용보증';
+                desc = '매출·재무 실적이 안정적이므로 상시 신청이 용이하고 운전자금 조달이 유연한 신보 신용보증을 1순위로 활용하시는 것이 정석입니다.';
+            } else {
+                statusClass = 'warning';
+                title = '기술인증 확보 또는 중진공 정책목적 자금 검토 권장';
+                desc = '초기·적자 상태에서 운전자금이 필요하다면 업력 7년 미만 창업자금(중진공) 요건을 확인하거나, 연구전담부서·특허 등 기술평가 기반(기보) 준비를 병행하세요.';
+            }
+        } else {
+            statusClass = 'warning';
+            title = '자금 용도(시설 vs 운전) 확정 후 창구 선택 필요';
+            desc = '설비 도입 등 시설자금 비중이 크면 중진공, 일반 운영비·원자재 비중이 크면 신보(재무 중심) 또는 기보(기술 중심)로 방향을 잡으세요.';
+        }
+    }
+
+    if (q1 === 'unknown' || q2 === 'unknown' || q3 === 'unknown') {
+        noticesEl.innerHTML = '<div class="notice-box"><strong>참고:</strong> "잘 모르겠음"으로 응답하신 기본 요건(기업 규모, 체납 여부, 누적 지원액)은 신청 전 중소기업현황정보시스템 및 국세청 홈택스에서 반드시 먼저 확인하시기 바랍니다.</div>';
+    }
+
+    banner.className = 'banner ' + statusClass;
+    titleEl.textContent = title;
+    descEl.textContent = desc;
+
+    const rows = [
+        { label: '1. 기업 규모 구분', ans: { yes: '중소기업', no: '소상공인 등', unknown: '미확인' }[q1], badge: q1 === 'yes' ? 'success' : 'warning', badgeText: q1 === 'yes' ? '적합' : '확인필요', note: q1 === 'no' ? '소진공 자금 우선 확인' : '중소기업확인서 사전 발급 권장' },
+        { label: '2. 세금·신용 결격', ans: { yes: '결격 없음', no: '체납·연체 있음', unknown: '미확인' }[q2], badge: q2 === 'yes' ? 'success' : (q2 === 'no' ? 'danger' : 'warning'), badgeText: q2 === 'yes' ? '통과' : (q2 === 'no' ? '제한' : '확인필요'), note: q2 === 'no' ? '완납 또는 분납 승인 필수' : '국세·지방세 완납증명서 준비' },
+        { label: '3. 누적 한도(200억)', ans: { yes: '200억 미만', no: '200억 초과', unknown: '미확인' }[q3], badge: q3 === 'yes' ? 'success' : (q3 === 'no' ? 'danger' : 'warning'), badgeText: q3 === 'yes' ? '통과' : (q3 === 'no' ? '제한' : '확인필요'), note: '최근 5년 정부·지자체 누적 기준' },
+        { label: '4. 자금 용도', ans: { facility: '시설자금', working: '운전자금', both: '시설+운전', unknown: '미확인' }[q4], badge: q4 === 'unknown' ? 'warning' : 'success', badgeText: q4 === 'unknown' ? '보완' : '확인', note: q4 === 'facility' || q4 === 'both' ? '중진공 시설자금 우선 검토' : '신보·기보 보증 및 중진공 운전자금 검토' },
+        { label: '5. 기술·인증 자산', ans: { yes: '보유', no: '미보유', unknown: '미확인' }[q5], badge: q5 === 'yes' ? 'success' : 'warning', badgeText: q5 === 'yes' ? '강점' : '참고', note: q5 === 'yes' ? '기보 기술보증 활용 유리' : '신보 또는 중진공 일반 자금 중심' },
+        { label: '6. 재무 실적 안정성', ans: { yes: '안정적', no: '초기·적자', unknown: '미확인' }[q6], badge: q6 === 'yes' ? 'success' : 'warning', badgeText: q6 === 'yes' ? '강점' : '참고', note: q6 === 'yes' ? '신보 신용보증 한도 산정 유리' : '기술평가(기보) 또는 창업자금 검토' }
+    ];
+
+    rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.label}</td><td>${r.ans}</td><td><span class="badge ${r.badge}">${r.badgeText}</span></td><td>${r.note}</td>`;
+        tbody.appendChild(tr);
+    });
+
+    document.getElementById('result-section').style.display = 'block';
+    document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
