@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중동 수출인증 준비도 체크 — 우리 제품, 어떤 인증이 필요할까요</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #dbeafe;
+            --secondary: #0284c7;
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --border-color: #cbd5e1;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; padding: 1rem; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        header { text-align: center; margin-bottom: 2rem; border-bottom: 2px solid var(--primary-light); padding-bottom: 1.5rem; }
+        .brand { font-size: 0.9rem; color: var(--secondary); font-weight: bold; margin-bottom: 0.5srem; }
+        h1 { font-size: 1.8rem; color: var(--primary); margin-bottom: 0.5rem; word-break: keep-all; }
+        .subtitle { font-size: 1rem; color: #64748b; word-break: keep-all; }
+        
+        .box { background: var(--primary-light); border-left: 4px solid var(--primary); padding: 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .box h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.1rem; }
+        
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .step-card { background: #f1f5f9; border: 1px solid var(--border-color); padding: 1rem; border-radius: 8px; font-size: 0.9rem; }
+        .step-card strong { color: var(--primary); display: block; margin-bottom: 0.3rem; }
+        .step-note { text-align: center; font-size: 0.85rem; color: #b91c1c; background: var(--danger-bg); padding: 0.5rem; border-radius: 6px; margin-bottom: 2rem; }
+
+        h2 { font-size: 1.3rem; color: var(--primary); margin: 2rem 0 1rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        th { background: #f1f5f9; color: var(--primary); }
+        .table-note { font-size: 0.85rem; color: #64748b; margin-bottom: 2rem; }
+
+        .question-group { background: #fff; border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .question-group h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text-color); }
+        .hint { font-size: 0.85rem; color: #64748b; margin-bottom: 1rem; }
+        .options { display: flex; flex-direction: column; gap: 0.5rem; }
+        label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; cursor: pointer; }
+        
+        .btn-container { text-align: center; margin: 2rem 0; }
+        button.submit-btn { background: var(--primary); color: white; border: none; padding: 0.75rem 2rem; font-size: 1.1rem; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+        button.submit-btn:hover { background: #1d4ed8; }
+
+        .result-section { display: none; margin-top: 2rem; border-top: 3px solid var(--primary); padding-top: 2rem; }
+        .banner { padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: center; }
+        .banner.level-check { background: var(--warning-bg); color: #92400e; border: 1px solid #f59e0b; }
+        .banner.doc-prep { background: var(--warning-bg); color: #92400e; border: 1px solid #f59e0b; }
+        .banner.ready { background: var(--success-bg); color: #166534; border: 1px solid #22c55e; }
+        .banner h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .badge.success { background: var(--success-bg); color: var(--success); }
+        .badge.warning { background: var(--warning-bg); color: var(--warning); }
+        .badge.danger { background: var(--danger-bg); color: var(--danger); }
+
+        .disclaimer { font-size: 0.8rem; color: #64748b; background: #f1f5f9; padding: 1rem; border-radius: 6px; margin-top: 2rem; }
+        
+        .blog-footer { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
+        .blog-btn { display: inline-block; background: #16a34a; color: white; padding: 0.75rem 1.5rem; border-radius: 6px; text-decoration: none; font-weight: bold; margin-bottom: 1rem; }
+        .blog-btn:hover { background: #15803d; }
+        .brand-link { display: block; color: var(--primary); text-decoration: none; font-weight: bold; }
+        .brand-link:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">경영지도사 안경린의 중소기업 스케일업</div>
+            <h1>중동 수출인증 준비도 체크</h1>
+            <div class="subtitle">수출 대상 국가와 품목을 가려 필요한 인증을 확인하고, 준비 단계를 바로 점검해 보세요.</div>
+        </header>
+
+        <div class="box">
+            <h3>적용 제도 안내</h3>
+            <p>이 진단기는 사우디아라비아 SABER(SASO 운영), 아랍에미리트 ECAS(MoIAT 관할), GCC G마크(GSO), 할랄 인증을 다룹니다.<br>
+            <strong>근거:</strong> SASO SABER 플랫폼 안내, MoIAT ECAS 안내, GSO 걸프 기술규정(저전압 전기기기 BD-142004-01 등), 한국이슬람교중앙회(KMF) 할랄 인증 안내.<br>
+            <strong>기준일:</strong> 2026-12-01.<br>
+            <strong>주의:</strong> 인증 요건은 품목·수출국별로 다르며, 최종 요건은 각국 규제기관과 지정기관에서 확인하시기 바랍니다. 이 진단기는 참고용이며, 인증서 발급을 대신하지 않습니다.</p>
+        </div>
+
+        <h2>절차 안내</h2>
+        <div class="steps">
+            <div class="step-card">
+                <strong>1단계</strong> HS코드로 규제 여부 확인<br>(수출국과 품목을 먼저 확정)
+            </div>
+            <div class="step-card">
+                <strong>2단계</strong> 품목별 필요 인증 가리기<br>(사우디 SABER·UAE ECAS·GCC G마크·할랄)
+            </div>
+            <div class="step-card">
+                <strong>3단계</strong> 시험성적서·서류 준비<br>(공인 성적서, 아랍·영어 매뉴얼, 수입자 확정)
+            </div>
+            <div class="step-card">
+                <strong>4단계</strong> 플랫폼 신청·발급·유효기간 관리<br>(PCoC 1년, SCoC 선적별, G마크 최대 3년 등)
+            </div>
+        </div>
+        <div class="step-note">인증이 없으면 통관 단계에서 선적이 멈출 수 있습니다. 선적 일정에서 역산해 준비하세요.</div>
+
+        <h2>중동 수출인증, 제도별 비교 — 2026-12-01 기준</h2>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>제도</th>
+                        <th>대상 국가</th>
+                        <th>대상 품목</th>
+                        <th>유효기간</th>
+                        <th>발급·심사 주체</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>SABER PCoC</strong></td>
+                        <td>사우디아라비아</td>
+                        <td>규제 대상 공산품</td>
+                        <td>1년</td>
+                        <td>SASO 지정 적합성평가기관(CAB), SABER 플랫폼</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SABER SCoC</strong></td>
+                        <td>사우디아라비아</td>
+                        <td>선적 건별</td>
+                        <td>해당 선적 1회</td>
+                        <td>동일, 선적마다 신청</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UAE ECAS</strong></td>
+                        <td>아랍에미리트</td>
+                        <td>규제 대상 제품</td>
+                        <td>1년</td>
+                        <td>MoIAT 지정기관, MoIAT 플랫폼</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GCC G마크</strong></td>
+                        <td>GSO 7개 회원국<br>(사우디·UAE·쿠웨이트·카타르·오만·바레인·예멘)</td>
+                        <td>저전압 전기기기·완구·절수제품</td>
+                        <td>최대 3년</td>
+                        <td>GSO 지정 Notified Body</td>
+                    </tr>
+                    <tr>
+                        <td><strong>할랄 인증</strong></td>
+                        <td>수입국별</td>
+                        <td>식품·화장품·의약품·식품접촉 포장재</td>
+                        <td>인증기관별 상이</td>
+                        <td>수입국이 인정하는 할랄 인증기관 (국내: KMF)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-note">
+            ECAS와 G마크는 서로 대체되지 않습니다. UAE로 저전압 가전을 수출하면 두 가지 모두 해당할 수 있습니다.<br>
+            CE 인증은 중동 인증을 대체하지 않지만, IECEE CB 시험성적서는 각 제도의 시험 근거로 활용될 수 있습니다.
+        </div>
+
+        <form id="diagnosisForm">
+            <!-- 질문 1 -->
+            <div class="question-group">
+                <h3>질문 1: 수출 대상 국가는 어디입니까?</h3>
+                <div class="hint">힌트: 같은 제품도 수출국에 따라 필요한 인증이 달라집니다. 국가를 먼저 정하세요.</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="사우디아라비아"> 사우디아라비아</label>
+                    <label><input type="radio" name="q1" value="아랍에미리트(UAE)"> 아랍에미리트(UAE)</label>
+                    <label><input type="radio" name="q1" value="기타 GCC 국가"> 기타 GCC 국가(카타르·쿠웨이트·오만·바레인)</label>
+                    <label><input type="radio" name="q1" value="복수 국가"> 복수 국가</label>
+                    <label><input type="radio" name="q1" value="아직 정하지 않음"> 아직 정하지 않음</label>
+                </div>
+            </div>
+
+            <!-- 질문 2 -->
+            <div class="question-group">
+                <h3>질문 2: 수출 품목은 어느 분야입니까?</h3>
+                <div class="hint">힌트: 품목이 정해져야 SABER·ECAS·G마크·할랄 중 무엇이 필요한지 가릴 수 있습니다.</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="전기·전자제품"> 전기·전자제품</label>
+                    <label><input type="radio" name="q2" value="식품·농수산가공품"> 식품·농수산가공품</label>
+                    <label><input type="radio" name="q2" value="화장품·퍼스널케어"> 화장품·퍼스널케어</label>
+                    <label><input type="radio" name="q2" value="완구·생활용품"> 완구·생활용품</label>
+                    <label><input type="radio" name="q2" value="기계·건축자재"> 기계·건축자재</label>
+                    <label><input type="radio" name="q2" value="기타"> 기타</label>
+                </div>
+            </div>
+
+            <!-- 질문 3 -->
+            <div class="question-group">
+                <h3>질문 3: 제품의 HS코드를 확인했습니까?</h3>
+                <div class="hint">힌트: HS코드로 규제 대상 여부가 갈립니다. 사우디는 12자리 HS코드로 SABER에서 확인합니다.</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="예"> 예</label>
+                    <label><input type="radio" name="q3" value="아니오"> 아니오</label>
+                    <label><input type="radio" name="q3" value="잘 모르겠음"> 잘 모르겠음</label>
+                </div>
+            </div>
+
+            <!-- 질문 4 -->
+            <div class="question-group">
+                <h3>질문 4: 공인 시험성적서(IECEE CB 보고서, IEC 시험성적서 등)를 보유하고 있습니까?</h3>
+                <div class="hint">힌트: 시험성적서는 인증 심사의 근거 자료입니다. CB 보고서는 각 제도의 시험 근거로 활용될 수 있습니다.</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="보유하고 있음"> 보유하고 있음</label>
+                    <label><input type="radio" name="q4" value="일부만 있음"> 일부만 있음</label>
+                    <label><input type="radio" name="q4" value="없음"> 없음</label>
+                    <label><input type="radio" name="q4" value="잘 모르겠음"> 잘 모르겠음</label>
+                </div>
+            </div>
+
+            <!-- 질문 5 -->
+            <div class="question-group">
+                <h3>질문 5: 아랍어·영어 사용설명서와 라벨을 준비했습니까?</h3>
+                <div class="hint">힌트: G마크·ECAS 신청 시 아랍어와 영어 매뉴얼·라벨이 필요합니다.</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="예"> 예</label>
+                    <label><input type="radio" name="q5" value="준비 중"> 준비 중</label>
+                    <label><input type="radio" name="q5" value="아니오"> 아니오</label>
+                </div>
+            </div>
+
+            <!-- 질문 6 -->
+            <div class="question-group">
+                <h3>질문 6: 현지 수입자(대리인)가 확정됐습니까?</h3>
+                <div class="hint">힌트: SABER와 ECAS 신청은 현지 수입자 명의로 진행되는 경우가 많습니다. 수입자 확정이 먼저입니다.</div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="예"> 예</label>
+                    <label><input type="radio" name="q6" value="협의 중"> 협의 중</label>
+                    <label><input type="radio" name="q6" value="아니오"> 아니오</label>
+                </div>
+            </div>
+
+            <!-- 질문 7 -->
+            <div class="question-group">
+                <h3>질문 7: 식품·화장품·의약품 품목인 경우, 할랄 인증을 받았습니까?</h3>
+                <div class="hint">힌트: 수입국이 인정하는 인증기관인지 먼저 확인하세요. 국내 인증기관은 한국이슬람교중앙회(KMF)입니다.</div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="해당 없음"> 해당 없음(식품·화장품·의약품 아님)</label>
+                    <label><input type="radio" name="q7" value="받았음"> 받았음</label>
+                    <label><input type="radio" name="q7" value="준비 중"> 준비 중</label>
+                    <label><input type="radio" name="q7" value="필요한지 모름"> 필요한지 모름</label>
+                </div>
+            </div>
+
+            <!-- 질문 8 -->
+            <div class="question-group">
+                <h3>질문 8: 기존 인증서(PCoC·ECAS 등)의 유효기간을 관리하고 있습니까?</h3>
+                <div class="hint">힌트: PCoC와 ECAS는 1년, G마크는 최대 3년, SCoC는 선적 건별로 유효합니다. 만료되면 갱신해야 합니다.</div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="관리하고 있음"> 관리하고 있음</label>
+                    <label><input type="radio" name="q8" value="보유한 인증서가 없음"> 보유한 인증서가 없음</label>
+                    <label><input type="radio" name="q8" value="잘 모르겠음"> 잘 모르겠음</label>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="submit-btn" onclick="calculateResult()">결과 및 필요 인증 확인하기</button>
+            </div>
+        </form>
+
+        <div id="resultSection" class="result-section">
+            <div id="resultBanner" class="banner">
+                <h3 id="resultTitle"></h3>
+                <p id="resultDesc"></p>
+            </div>
+
+            <h2>필요 인증 목록표</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>제도</th>
+                            <th>대상</th>
+                            <th>유효기간</th>
+                            <th>발급·심사 주체</th>
+                        </tr>
+                    </thead>
+                    <tbody id="certTableBody">
+                        <!-- JS로 동적 생성 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>질문별 판정 내역표</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>질문</th>
+                            <th>내 답변</th>
+                            <th>판정</th>
+                            <th>사유</th>
+                        </tr>
+                    </thead>
+                    <tbody id="evalTableBody">
+                        <!-- JS로 동적 생성 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>근거 메타표</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <tbody>
+                        <tr><th>SABER</th><td>SASO</td></tr>
+                        <tr><th>ECAS</th><td>MoIAT</td></tr>
+                        <tr><th>G마크</th><td>GSO 기술규정 BD-142004-01 등</td></tr>
+                        <tr><th>할랄</th><td>KMF 등 수입국 인정 기관</td></tr>
+                        <tr><th>기준일</th><td>2026-12-01</td></tr>
+                        <tr><th>문의처</th><td>사우디 SASO·SABER 플랫폼(saber.sa), UAE MoIAT 플랫폼, GSO 지정기관, KMF</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="disclaimer">
+                면책 문구: 본 진단기는 참고용입니다. 최종 인증 요건·절차·수수료는 각국 규제기관(SASO·MoIAT·GSO)과 지정기관, 현지 수입자를 통해 확인하시기 바랍니다.
+            </div>
+        </div>
+
+        <div class="blog-footer">
+            <a href="https://blog.naver.com/lge130287/" target="_blank" class="blog-btn">자세한 해설: 블로그 글 보기</a>
+            <a href="https://blog.naver.com/lge130287/" target="_blank" class="brand-link">경영지도사 안경린의 중소기업 스케일업</a>
+        </div>
+    </div>
+
+    <script>
+        function calculateResult() {
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            const q5 = document.querySelector('input[name="q5"]:checked');
+            const q6 = document.querySelector('input[name="q6"]:checked');
+            const q7 = document.querySelector('input[name="q7"]:checked');
+            const q8 = document.querySelector('input[name="q8"]:checked');
+
+            if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6 || !q7 || !q8) {
+                alert('모든 질문에 답해주세요.');
+                return;
+            }
+
+            const v1 = q1.value;
+            const v2 = q2.value;
+            const v3 = q3.value;
+            const v4 = q4.value;
+            const v5 = q5.value;
+            const v6 = q6.value;
+            const v7 = q7.value;
+            const v8 = q8.value;
+
+            // 판정 로직
+            let stage = '';
+            let certs = [];
+            let supplements = [];
+
+            if (v1 === '아직 정하지 않음' || v2 === '기타') {
+                stage = '국가·품목 확인 단계';
+            } else {
+                // 국가/품목별 인증 도출
+                if (v1 === '사우디아라비아') {
+                    if (['전기·전자제품', '완구·생활용품', '기계·건축자재'].includes(v2)) {
+                        certs.push({name: 'SABER PCoC 및 SCoC', target: '사우디 규제 공산품', period: 'PCoC 1년, SCoC 건별', issuer: 'SASO 지정 CAB, SABER 플랫폼'});
+                    } else if (v2 === '식품·농수산가공품') {
+                        certs.push({name: 'SABER + 할랄 + SFDA', target: '사우디 식품', period: '품목별 상이', issuer: 'SASO, SFDA, KMF 등'});
+                    } else if (v2 === '화장품·퍼스널케어') {
+                        certs.push({name: 'SABER + 할랄 검토', target: '사우디 화장품', period: '품목별 상이', issuer: 'SASO, KMF 등'});
+                    }
+                } else if (v1 === '아랍에미리트(UAE)') {
+                    if (['전기·전자제품', '완구·생활용품', '기계·건축자재'].includes(v2)) {
+                        certs.push({name: 'UAE ECAS', target: 'UAE 규제 제품', period: '1년', issuer: 'MoIAT 지정기관'});
+                    } else if (['식품·농수산가공품', '화장품·퍼스널케어'].includes(v2)) {
+                        certs.push({name: 'ECAS(해당 시) + 할랄 검토', target: 'UAE 식품/화장품', period: '품목별 상이', issuer: 'MoIAT, KMF 등'});
+                    }
+                } else if (v1 === '기타 GCC 국가') {
+                    if (['전기·전자제품', '완구·생활용품'].includes(v2)) {
+                        certs.push({name: 'GCC G마크', target: 'GSO 회원국 전기·완구', period: '최대 3년', issuer: 'GSO 지정 Notified Body'});
+                    }
+                } else if (v1 === '복수 국가') {
+                    certs.push({name: 'SABER PCoC/SCoC', target: '사우디 공산품', period: '1년/건별', issuer: 'SASO 지정 CAB'});
+                    certs.push({name: 'UAE ECAS', target: 'UAE 규제 제품', period: '1년', issuer: 'MoIAT 지정기관'});
+                    certs.push({name: 'GCC G마크', target: 'GSO 회원국 대상', period: '최대 3년', issuer: 'GSO 지정 Notified Body'});
+                }
+
+                // 전기·전자 추가 확인
+                if (v2 === '전기·전자제품') {
+                    certs.push({name: 'GCC G마크 추가 확인 항목', target: '저전압 가전·완구', period: '최대 3년', issuer: 'GSO 지정기관'});
+                }
+
+                // 보완 항목 체크
+                if (v3 === '아니오' || v3 === '잘 모르겠음') supplements.push('HS코드 확인 필요');
+                if (v4 === '없음' || v4 === '잘 모르겠음') supplements.push('공인 시험성적서 준비 필요');
+                if (v5 === '준비 중' || v5 === '아니오') supplements.push('아랍어·영어 매뉴얼·라벨 준비 필요');
+                if (v6 === '협의 중' || v6 === '아니오') supplements.push('현지 수입자 확정 필요');
+                if (v7 === '준비 중') supplements.push('할랄 인증 진행 중');
+                if (v7 === '필요한지 모름') supplements.push('할랄 인증 필요 여부 확인');
+                if (v8 === '잘 모르겠음') supplements.push('기존 인증서 유효기간 확인');
+
+                if (supplements.length > 0) {
+                    stage = '서류 준비 단계';
+                } else {
+                    stage = '신청 가능';
+                }
+            }
+
+            // 결과 배너 렌더링
+            const banner = document.getElementById('resultBanner');
+            const titleEl = document.getElementById('resultTitle');
+            const descEl = document.getElementById('resultDesc');
+            
+            banner.className = 'banner';
+            if (stage === '국가·품목 확인 단계') {
+                banner.classList.add('level-check');
+                titleEl.innerText = '판정: 국가·품목 확인 단계';
+                descEl.innerText = '인증은 국가와 품목이 정해져야 가릴 수 있습니다. 수출 대상 국가와 품목부터 정한 뒤 다시 점검해 보세요.';
+            } else if (stage === '서류 준비 단계') {
+                banner.classList.add('doc-prep');
+                titleEl.innerText = '판정: 서류 준비 단계';
+                descEl.innerText = '필요한 인증은 가려졌습니다. 아래 보완 항목을 순서대로 준비하면 신청 단계로 넘어갈 수 있습니다. (보완: ' + supplements.join(', ') + ')';
+            } else {
+                banner.classList.add('ready');
+                titleEl.innerText = '판정: 신청 가능';
+                descEl.innerText = '필요한 인증과 준비 서류가 갖춰졌습니다. 지정기관·현지 수입자와 일정을 조율해 신청을 진행하세요.';
+            }
+
+            // 필요 인증 목록표 렌더링
+            const certBody = document.getElementById('certTableBody');
+            certBody.innerHTML = '';
+            if (certs.length === 0) {
+                certBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">국가와 품목을 선택하면 필요 인증이 표시됩니다.</td></tr>';
+            } else {
+                certs.forEach(c => {
+                    certBody.innerHTML += `<tr><td>${c.name}</td><td>${c.target}</td><td>${c.period}</td><td>${c.issuer}</td></tr>`;
+                });
+            }
+
+            // 질문별 판정 내역표 렌더링
+            const evalBody = document.getElementById('evalTableBody');
+            evalBody.innerHTML = '';
+            
+            const evaluations = [
+                {q: '질문 1 (수출 국가)', ans: v1, status: v1 !== '아직 정하지 않음' ? '충족' : '확정 필요', reason: '국가에 따라 SABER·ECAS·G마크 등 적용 제도가 다름'},
+                {q: '질문 2 (수출 품목)', ans: v2, status: v2 !== '기타' ? '충족' : '확정 필요', reason: '품목에 따라 규제 대상 및 할랄 대상 여부가 갈림'},
+                {q: '질문 3 (HS코드)', ans: v3, status: v3 === '예' ? '충족' : '보완 필요', reason: 'HS코드로 사우디 SABER 등 규제 여부 판정'},
+                {q: '질문 4 (시험성적서)', ans: v4, status: (v4 === '보유하고 있음' || v4 === '일부만 있음') ? '충족' : '보완 필요', reason: 'CB 보고서 등은 인증 심사의 근거 자료'},
+                {q: '질문 5 (매뉴얼·라벨)', ans: v5, status: v5 === '예' ? '충족' : '보완 필요', reason: 'G마크·ECAS 신청 시 아랍어/영어 매뉴얼 필수'},
+                {q: '질문 6 (현지 수입자)', ans: v6, status: v6 === '예' ? '충족' : '보완 필요', reason: 'SABER와 ECAS는 현지 수입자 명의로 진행'},
+                {q: '질문 7 (할랄 인증)', ans: v7, status: (v7 === '해당 없음' || v7 === '받았음') ? '충족' : '확정 필요', reason: '식품·화장품 등은 KMF 등 수입국 인정 기관 확인 필요'},
+                {q: '질문 8 (유효기간)', ans: v8, status: (v8 === '관리하고 있음' || v8 === '보유한 인증서가 없음') ? '충족' : '보완 필요', reason: 'PCoC/ECAS 1년, G마크 최대 3년 등 유효기간 관리 필수'}
+            ];
+
+            evaluations.forEach(e => {
+                let badgeClass = 'success';
+                if (e.status === '보완 필요') badgeClass = 'warning';
+                if (e.status === '확정 필요') badgeClass = 'danger';
+                
+                evalBody.innerHTML += `
+                    <tr>
+                        <td>${e.q}</td>
+                        <td>${e.ans}</td>
+                        <td><span class="badge ${badgeClass}">${e.status}</span></td>
+                        <td>${e.reason}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('resultSection').style.display = 'block';
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
