@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="중소기업 혁신바우처 선정 후 첫 미팅에 가져갈 네 가지를 점검하세요.">
+<title>혁신바우처 착수 전 1분 자가점검</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#18352d;font:1rem/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:42rem;margin:auto;padding:clamp(1.25rem,5vw,3.5rem) 1.1rem}header{border-top:.35rem solid #245b46;padding-top:1.25rem;margin-bottom:1.6rem}.kicker{color:#245b46;font-size:.9rem;font-weight:700}h1{font-size:clamp(1.65rem,5vw,2.55rem);line-height:1.2;letter-spacing:-.045em;margin:.4rem 0 .75rem}p{margin:.5rem 0}fieldset{padding:0;margin:0;border:0;min-width:0}legend{font-weight:700;margin-bottom:.75rem}label{display:flex;gap:.75rem;border:1px solid #c9d3cc;border-radius:.65rem;background:white;padding:.9rem 1rem;cursor:pointer;margin:0 0 .55rem}label:has(:checked){border-color:#245b46;background:#eff7f1}small{display:block;color:#43574e;font-size:.91rem}input{width:1.2rem;height:1.2rem;flex:none;accent-color:#245b46}:focus-visible{outline:3px solid #a84b25;outline-offset:3px}.result{margin:1.25rem 0 .65rem;border-left:.25rem solid #245b46;background:#e8f1e9;padding:.85rem 1rem}.result p{margin:.2rem 0 0}button{font:inherit;color:#245b46;background:white;border:1px solid #245b46;border-radius:.4rem;padding:.45rem .85rem;min-height:44px;cursor:pointer}footer{margin-top:1.4rem;padding-top:.8rem;border-top:1px solid #c9d3cc;font-size:.9rem}a{color:#245b46}
+</style>
+</head>
+<body><main>
+<header><p class="kicker">선정 통보를 받은 기업을 위한 메모</p><h1>혁신바우처 착수 전 1분 자가점검</h1><p>공급기업과 첫 미팅을 하기 전에, 이미 정해둔 것에만 체크해 보세요.</p></header>
+<form id="checklist" autocomplete="off"><fieldset><legend>우리 회사는 다음을 정했나요?</legend>
+<label><input type="checkbox"><span>과업의 목표를 한 문장으로 썼다.<small>누가 결과물을 어디에 쓸지 설명할 수 있다.</small></span></label>
+<label><input type="checkbox"><span>받을 결과물과 완료 기준을 정했다.<small>최종본·편집 원본, 사용 범위, 수정 횟수 중 필요한 조건을 정리했다.</small></span></label>
+<label><input type="checkbox"><span>양쪽 담당자와 중간 점검일을 정했다.<small>누가 확인하고 언제 피드백을 줄지 정했다.</small></span></label>
+<label><input type="checkbox"><span>완료·정산 때 필요한 증빙을 확인했다.<small>해당 공고·협약 안내를 읽고 누가 언제 자료를 모을지 정했다.</small></span></label>
+</fieldset><noscript><p>자동 결과를 보려면 자바스크립트가 필요합니다. 꺼져 있다면 첫 미체크 항목부터 준비하세요.</p></noscript>
+<div class="result" role="status" aria-atomic="true"><strong id="count">4개 중 0개 준비</strong><p id="next">첫 미팅 전에, 결과물을 누가 어디에 쓸지 한 문장으로 적어보세요.</p></div><button id="clear" type="reset" hidden>체크 지우기</button></form>
+<footer><p>착수 준비용입니다. 지원 자격이나 정산 가능 여부를 판정하지 않습니다. 실제 조건은 해당 차수 공고와 협약 안내를 확인하세요. 체크한 내용은 저장하거나 전송하지 않습니다.</p><p><a href="https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI094M0.do">중소벤처기업진흥공단 사업 안내</a></p></footer>
+</main><script>
+'use strict';
+const form=document.querySelector('#checklist');
+const boxes=[...form.querySelectorAll('input[type="checkbox"]')];
+const next=[
+ '첫 미팅 전에, 결과물을 누가 어디에 쓸지 한 문장으로 적어보세요.',
+ '공급기업에 전달할 결과물 목록을 쓰고, 각 항목 옆에 완료 기준을 적으세요.',
+ '양쪽 담당자에게 중간 검토일을 하나 제안하고, 그날 무엇을 볼지 정하세요.',
+ '해당 차수 협약 안내에서 정산 증빙을 찾아 누가 자료를 모을지 정하세요.'
+];
+function update(){const i=boxes.findIndex(x=>!x.checked);document.querySelector('#count').textContent='4개 중 '+boxes.filter(x=>x.checked).length+'개 준비';document.querySelector('#next').textContent=i===-1?'네 항목을 한 장에 모아 공급기업과 첫 미팅에서 함께 확인하세요.':next[i];}
+document.querySelector('#clear').hidden=false;
+form.addEventListener('change',update);form.addEventListener('reset',()=>requestAnimationFrame(update));form.addEventListener('submit',e=>e.preventDefault());addEventListener('pageshow',update);update();
+</script></body></html>
